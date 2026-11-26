@@ -1,45 +1,17 @@
 import { ObjectId } from "mongodb";
 
-export interface AlumnoDoc {
+export interface Alumno {
   _id?: ObjectId;
   nombre: string;
   edad: number;
   email: string;
-  asignaturas: ObjectId[];
+  asignaturas?: ObjectId[];
 }
 
-export interface AsignaturaDoc {
+export interface Asignatura {
   _id?: ObjectId;
   nombre: string;
   creditos: number;
   curso: number;
-  alumnos: ObjectId[];
-}
-
-export interface AlumnoInput {
-  nombre: string;
-  edad: number;
-  email: string;
-  asignaturas?: string[];
-}
-
-export interface AlumnoUpdateInput {
-  nombre?: string;
-  edad?: number;
-  email?: string;
-  asignaturas?: string[];
-}
-
-export interface AsignaturaInput {
-  nombre: string;
-  creditos: number;
-  curso: number;
-  alumnos?: string[];
-}
-
-export interface AsignaturaUpdateInput {
-  nombre?: string;
-  creditos?: number;
-  curso?: number;
-  alumnos?: string[];
+  alumnos?: ObjectId[];
 }
